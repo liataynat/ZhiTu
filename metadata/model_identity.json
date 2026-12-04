@@ -1,0 +1,15 @@
+{
+  "name": "ZhiTu-CoT-4B",
+  "base_model": "Qwen/Qwen3.5-4B-Base",
+  "base_revision": "1001bb4d826a52d1f399e183466143f4da7b741b",
+  "model_safetensors_sha256": "24e6f022dd4973b59ae80b01e993a23a10fb0b6be1aacafe281983a011c4c020",
+  "model_safetensors_bytes": 10350019328,
+  "train_rows": 527809,
+  "epochs": 2,
+  "final_step": 2542,
+  "supervised_tokens_per_epoch": 1038946452,
+  "checkpoint_selection": "Final full two-epoch weights; no benchmark selection",
+  "release_name_only_changed": true,
+  "portable_entrypoints_gpu_rerun": false,
+  "published_results": "Archived full-coverage measurements from 2026-11-16; not new evaluations of this portable CLI"
+}

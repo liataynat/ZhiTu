@@ -1,0 +1,137 @@
+[
+  {
+    "benchmark": "OSWorld-G Original",
+    "base_en": 30.141843971631207,
+    "zhitu_en": 51.06382978723404,
+    "gain_en_pp": 20.921985815602834,
+    "base_zh": 30.141843971631207,
+    "zhitu_zh": 48.758865248226954,
+    "gain_zh_pp": 18.617021276595747
+  },
+  {
+    "benchmark": "CV-Bench-2D",
+    "base_en": 81.36300417246176,
+    "zhitu_en": 80.11126564673157,
+    "gain_en_pp": -1.2517385257301896,
+    "base_zh": 79.90264255910988,
+    "zhitu_zh": 78.85952712100139,
+    "gain_zh_pp": -1.0431154381084866
+  },
+  {
+    "benchmark": "CV-Bench-3D",
+    "base_en": 91.25,
+    "zhitu_en": 90.58333333333333,
+    "gain_en_pp": -0.6666666666666714,
+    "base_zh": 89.33333333333333,
+    "zhitu_zh": 87.75,
+    "gain_zh_pp": -1.5833333333333286
+  },
+  {
+    "benchmark": "MMBench V1.1",
+    "base_en": 90.09433962264151,
+    "zhitu_en": 88.94585726004922,
+    "gain_en_pp": -1.14848236259229,
+    "base_zh": 89.86874487284659,
+    "zhitu_zh": 89.33552091878589,
+    "gain_zh_pp": -0.533223954060702
+  },
+  {
+    "benchmark": "RealWorldQA",
+    "base_en": 73.0718954248366,
+    "zhitu_en": 72.94117647058823,
+    "gain_en_pp": -0.13071895424836555,
+    "base_zh": 71.50326797385621,
+    "zhitu_zh": 71.89542483660131,
+    "gain_zh_pp": 0.39215686274509665
+  },
+  {
+    "benchmark": "CountBenchQA",
+    "base_en": 88.09034907597535,
+    "zhitu_en": 87.47433264887064,
+    "gain_en_pp": -0.6160164271047108,
+    "base_zh": 86.652977412731,
+    "zhitu_zh": 86.85831622176592,
+    "gain_zh_pp": 0.20533880903491308
+  },
+  {
+    "benchmark": "SFE",
+    "base_en": 14.337349397590362,
+    "zhitu_en": 17.10843373493976,
+    "gain_en_pp": 2.7710843373493965,
+    "base_zh": 15.060240963855422,
+    "zhitu_zh": 18.795180722891565,
+    "gain_zh_pp": 3.734939759036143
+  },
+  {
+    "benchmark": "MMMU val",
+    "base_en": 61.888888888888886,
+    "zhitu_en": 67.77777777777777,
+    "gain_en_pp": 5.888888888888886,
+    "base_zh": 63.55555555555556,
+    "zhitu_zh": 65.55555555555556,
+    "gain_zh_pp": 2.0
+  },
+  {
+    "benchmark": "ScienceQA",
+    "base_en": 93.45562716906296,
+    "zhitu_en": 94.10014873574616,
+    "gain_en_pp": 0.6445215666831956,
+    "base_zh": 92.61279127416955,
+    "zhitu_zh": 94.74467030242936,
+    "gain_zh_pp": 2.131879028259803
+  },
+  {
+    "benchmark": "MathVista mini",
+    "base_en": 77.9,
+    "zhitu_en": 79.8,
+    "gain_en_pp": 1.8999999999999915,
+    "base_zh": 73.5,
+    "zhitu_zh": 79.6,
+    "gain_zh_pp": 6.099999999999994
+  },
+  {
+    "benchmark": "MathVerse mini",
+    "base_en": 66.90355329949239,
+    "zhitu_en": 76.34517766497461,
+    "gain_en_pp": 9.441624365482227,
+    "base_zh": 68.3502538071066,
+    "zhitu_zh": 76.26903553299492,
+    "gain_zh_pp": 7.918781725888323
+  },
+  {
+    "benchmark": "LogicVista",
+    "base_en": 57.718120805369125,
+    "zhitu_en": 61.96868008948546,
+    "gain_en_pp": 4.250559284116335,
+    "base_zh": 59.060402684563755,
+    "zhitu_zh": 60.17897091722595,
+    "gain_zh_pp": 1.1185682326621986
+  },
+  {
+    "benchmark": "VisuLogic",
+    "base_en": 13.7,
+    "zhitu_en": 26.8,
+    "gain_en_pp": 13.100000000000001,
+    "base_zh": 14.4,
+    "zhitu_zh": 25.7,
+    "gain_zh_pp": 11.299999999999999
+  },
+  {
+    "benchmark": "ChartQA",
+    "base_en": 83.44,
+    "zhitu_en": 83.68,
+    "gain_en_pp": 0.2400000000000091,
+    "base_zh": 82.68,
+    "zhitu_zh": 83.52,
+    "gain_zh_pp": 0.8399999999999892
+  },
+  {
+    "benchmark": "CharXiv reasoning",
+    "base_en": 61.3,
+    "zhitu_en": 63.9,
+    "gain_en_pp": 2.6000000000000014,
+    "base_zh": 57.3,
+    "zhitu_zh": 64.5,
+    "gain_zh_pp": 7.200000000000003
+  }
+]

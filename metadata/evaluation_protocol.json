@@ -1,0 +1,66 @@
+{
+  "primary_order": [
+    "OSWorld_G",
+    "CV-Bench-2D",
+    "CV-Bench-3D",
+    "MMBench_DEV_EN_V11",
+    "RealWorldQA",
+    "CountBenchQA",
+    "SFE",
+    "MMMU_DEV_VAL",
+    "ScienceQA_TEST",
+    "MathVista_MINI",
+    "MathVerse_MINI",
+    "LogicVista",
+    "VisuLogic",
+    "ChartQA_TEST",
+    "CharXiv_reasoning_val"
+  ],
+  "counts": {
+    "OSWorld_G_refined": 564,
+    "CV-Bench-2D": 1438,
+    "CV-Bench-3D": 1200,
+    "MMBench_DEV_EN": 4329,
+    "RealWorldQA": 765,
+    "CountBenchQA": 487,
+    "SFE": 830,
+    "MMMU_DEV_VAL": 900,
+    "ScienceQA_TEST": 2017,
+    "MathVista_MINI": 1000,
+    "MathVerse_MINI": 3940,
+    "LogicVista": 447,
+    "VisuLogic": 1000,
+    "ChartQA_TEST": 2500,
+    "CharXiv_reasoning_val": 1000,
+    "OSWorld_G": 564,
+    "MMBench_DEV_EN_V11": 4876
+  },
+  "primary_rows": 22964,
+  "selected": {
+    "QA": "dataset_think",
+    "GUI": "rawgui_think"
+  },
+  "image_processing": {
+    "min_pixels": 65536,
+    "max_pixels": 16777216
+  },
+  "primary_generation": {
+    "max_output_tokens": 16384,
+    "temperature": 0,
+    "top_p": 1,
+    "top_k": -1,
+    "repetition_penalty": 1.05,
+    "seed": 42,
+    "stop_token_ids": [
+      248044,
+      248046
+    ]
+  },
+  "scoring": "Official CV_PROMPT on projected final; no valid final false; B/C false; GUI original geometry; primary row accuracy including MMBench; cycle/full-response/option-guard diagnostics separate",
+  "known_alignment_limits": [
+    "Paper private prefix, MMBench version and GUI variant not fully disclosed",
+    "A100 used by authorization; paper used H200",
+    "Judge2048/32768 compatibility setting explicitly disclosed",
+    "ZhiTu uses Chinese527809/32K training; the upstream reference uses English528K/16K; no new training during evaluation"
+  ]
+}

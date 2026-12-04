@@ -1,0 +1,9 @@
+# Sources and third-party notices
+
+- Initial model: [Qwen/Qwen3.5-4B-Base](https://huggingface.co/Qwen/Qwen3.5-4B-Base), revision `1001bb4d826a52d1f399e183466143f4da7b741b`; upstream model license Apache-2.0.
+- The primary Chinese training corpus is a Chinese localization of [OpenDataArena/MMVistaReason-SFT-528K](https://huggingface.co/datasets/OpenDataArena/MMVistaReason-SFT-528K), frozen source revision `08ebefe148bdfc9a3c56d1c76758036a973cedba`. Original sample IDs, teacher tiers, image hashes and source Parquet row locators are retained. This is not a claim that all source examples or the upstream selection method were independently authored.
+- Chinese localization used formula/code masking, ordered reassembly, structural/completeness checks, retries and recovery. Basic checks were relaxed in the recovery phase; the entire final Chinese corpus was not independently rejudged for semantic correctness.
+- Training engine: [LLaMA-Factory](https://github.com/hiyouga/LLaMA-Factory). Model architecture/processing: [Transformers](https://github.com/huggingface/transformers). Inference: [vLLM](https://github.com/vllm-project/vllm).
+- `zhitu/compass_prompt.py` and `zhitu/compass_parser.py` preserve the official [CompassVerifier](https://huggingface.co/OpenDataArena/CompassVerifier-7B) CV_PROMPT and parsing logic from the evaluated snapshot. GUI scoring is a project implementation of normalized point/region geometry.
+- Benchmark definitions and original image rights remain with their respective creators. Translation and packaging do not relicense source images, text, annotations or third-party code. Check the original terms before redistribution or commercial use.
+- Reported results follow the project's frozen Nov 15–16 protocol. They are not a claim of bitwise reproduction of another release or of correctness of all intermediate reasoning steps.
