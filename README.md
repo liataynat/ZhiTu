@@ -2,15 +2,15 @@
 
 **ZhiTu-CoT-4B**基于Qwen3.5-4B-Base，在527,809条中文图像—推理数据上进行监督微调。这个仓库提供与已交付模型对应的训练配置、可移植评测代码和完整15项结果。
 
-> 当前先交付私有GitHub代码仓库。**Hugging Face两个仓库及大文件上传尚未进行**，下列HF地址是规划地址，下载/模型调用示例在模型和数据发布后使用。模型只使用最终2轮SFT权重，没有RL，没有根据benchmark选择checkpoint。
+> 2026-12-05 09:12（北京时间），HF主库的527,809条训练文本、449,367张原图及最终权重已完成上传和核验，共112个主要资产文件、约121.71GB。历史数据归档按用户要求暂停；GitHub代码仓库仍为私有。模型使用最终2轮SFT权重，没有RL，没有根据benchmark选择checkpoint。
 
 ## 交付位置
 
 | 仓库 | 内容 | 状态 |
 |---|---|---|
-| HF: `liataynat/ZhiTu` | ZhiTu最终权重、527,809条主训练集、来源及训练摘要 | 规划，暂未上传 |
-| HF: `liataynat/ZhiTu-All` | 相同ZhiTu权重，附历史数据版本、原有划分及中英文benchmark资源 | 规划，暂未上传 |
-| [GitHub: liataynat/ZhiTu](https://github.com/liataynat/ZhiTu) | 本代码、配置、使用说明与评测结果 | 当前交付 |
+| [HF: liataynat/ZhiTu](https://huggingface.co/liataynat/ZhiTu) | ZhiTu最终权重、527,809条主训练集、449,367张原图、来源及训练摘要 | 公开，全部核验完成 |
+| [HF: liataynat/ZhiTu-All](https://huggingface.co/liataynat/ZhiTu-All) | 相同ZhiTu权重与完整主数据；另有部分历史归档 | 公开；主资产完成，历史归档暂停且未完整交付 |
+| [GitHub: liataynat/ZhiTu](https://github.com/liataynat/ZhiTu) | 本代码、配置、使用说明与评测结果 | 已上传，私有 |
 
 两个HF库均为**模型类型仓库**，使根目录权重可以直接`from_pretrained()`。数据位于`data/`；这种组织不使用HF Dataset Viewer，使用下面的工具下载准备。ZhiTu-All保留版本边界，不将重复/重叠版本拼接成虚增的独立样本数。
 
@@ -51,7 +51,7 @@ print(processor.decode(output[0, inputs["input_ids"].shape[1]:], skip_special_to
 ## 数据准备
 
 ```bash
-zhitu-data --repo liataynat/ZhiTu --revision <HF_RELEASE_COMMIT> \
+zhitu-data --repo liataynat/ZhiTu --revision c01a3af1fc382b90aa0f29ced79bce6bc6e49f60 \
   --root /your/data/zhitu --prepare-training /your/data/zhitu-prepared
 ```
 
@@ -89,7 +89,7 @@ torchrun --standalone --nproc_per_node=8 -m zhitu.train \
 
 ## 15项中英文评测
 
-完整步骤见[评测说明](docs/evaluation.md)。先从ZhiTu-All下载benchmark文件并恢复图片；不要用训练样本冒充benchmark。四组是**英文Base、英文ZhiTu、中文Base、中文ZhiTu**，同一份中文训练权重测试两种题目语言。
+完整步骤见[评测说明](docs/evaluation.md)。主训练集已完整发布；ZhiTu-All历史归档暂停，benchmark输入和图片尚未全部交付，下述评测命令需自行备齐冻结输入与图片后运行。不要用训练样本冒充benchmark。四组是**英文Base、英文ZhiTu、中文Base、中文ZhiTu**，同一份中文训练权重测试两种题目语言。
 
 ```bash
 # 在独立的vLLM 0.19.0环境运行；这里仅举一组，其他组更换label/language/model。
