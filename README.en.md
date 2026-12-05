@@ -6,7 +6,7 @@ Chinese multimodal chain-of-thought SFT of Qwen3.5-4B-Base on 527,809 examples. 
 - Model plus versioned historical corpora: https://huggingface.co/liataynat/ZhiTu-All
 - Code: https://github.com/liataynat/ZhiTu
 
-The current delivery is the private GitHub code repository. Both HF names above are planned destinations: HF repository creation and large-file uploads are on hold, and download/inference examples require those future uploads. The planned HF repositories are model repositories with data under `data/`. Source attribution is retained in THIRD_PARTY_NOTICES.md. Dataset versions overlap and must not be summed as independent examples.
+The public primary HF release completed verification at 09:12 Asia/Shanghai on 2026-12-05: 527,809 training rows, 449,367 original images and final model weights, covering 112 primary asset files (121.71 GB). Both HF repositories contain the complete primary assets. Historical corpora and benchmark assets in ZhiTu-All remain incomplete and paused at the user's request; the evaluation commands require all frozen benchmark inputs and images to be supplied separately. The GitHub code repository remains private. The HF repositories are model repositories with data under `data/`. Source attribution is retained in THIRD_PARTY_NOTICES.md. Dataset versions overlap and must not be summed as independent examples.
 
 Training: 2 epochs, LR 1e-5, global batch 32, BF16, ZeRO-2, 32K context, full Chinese reasoning targets; visual tower/projector frozen. No RL and no benchmark checkpoint selection.
 
