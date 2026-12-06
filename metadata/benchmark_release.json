@@ -1,0 +1,16 @@
+{
+  "repo": "liataynat/ZhiTu",
+  "revision": "4c4e833167ce49be2e6874b9ced8ece307c26696",
+  "path": "benchmarks/mvr15",
+  "languages": [
+    "zh"
+  ],
+  "primary_benchmarks": 15,
+  "primary_rows": 22964,
+  "original_images": 16153,
+  "scope": "final_formal_Chinese_benchmarks_used_for_reported_results",
+  "frozen_prompt_heads_preserved": true,
+  "original_English_judge_references_preserved": true,
+  "standalone_download": true,
+  "history_training_archives_resumed": false
+}

@@ -1,5 +1,6 @@
 {
   "model_name_or_path": "Qwen/Qwen3.5-4B-Base",
+  "model_revision": "1001bb4d826a52d1f399e183466143f4da7b741b",
   "image_min_pixels": 1024,
   "image_max_pixels": 589824,
   "video_max_pixels": 16384,

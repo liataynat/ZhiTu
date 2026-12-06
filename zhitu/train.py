@@ -12,6 +12,7 @@ def main():
     parser.add_argument('--data-dir', type=Path, required=True)
     parser.add_argument('--output-dir', type=Path, required=True)
     parser.add_argument('--base', default='Qwen/Qwen3.5-4B-Base')
+    parser.add_argument('--base-revision', default='1001bb4d826a52d1f399e183466143f4da7b741b', help='Recorded initial model/processor revision; override explicitly for a different base.')
     parser.add_argument('--cache-dir', type=Path)
     parser.add_argument('--world-size', type=int, default=8)
     parser.add_argument('--gradient-accumulation', type=int, default=4)
@@ -22,7 +23,7 @@ def main():
     cfg = json.loads(args.config.read_text(encoding='utf-8'))
     if args.world_size * cfg['per_device_train_batch_size'] * args.gradient_accumulation != 32:
         parser.error('Preserve the recorded global batch size of 32.')
-    cfg.update(model_name_or_path=args.base, dataset_dir=str(args.data_dir.resolve()),
+    cfg.update(model_name_or_path=args.base, model_revision=args.base_revision, dataset_dir=str(args.data_dir.resolve()),
                output_dir=str(args.output_dir.resolve()), gradient_accumulation_steps=args.gradient_accumulation,
                deepspeed=str((args.config.parent / 'deepspeed_zero2.json').resolve()))
     cfg.pop('resume_from_checkpoint', None)
