@@ -1,22 +1,22 @@
-# ZhiTu �� ֪ͼ���Ķ�ģ̬CoT
+# ZhiTu · 知图中文多模态CoT
 
-**ZhiTu-CoT-4B**����Qwen3.5-4B-Base����527,809������ͼ�����������Ͻ��мල΢��������ֿ��ṩ���ѽ���ģ�Ͷ�Ӧ��ѵ�����á�����ֲ������������15������
+**ZhiTu-CoT-4B**基于Qwen3.5-4B-Base，在527,809条中文图像—推理数据上进行监督微调。这个仓库提供与已交付模型对应的训练配置、可移植评测代码和完整15项结果。
 
-> 2026-12-05 09:12������ʱ�䣩��HF�����527,809��ѵ���ı���449,367��ԭͼ������Ȩ��������ϴ��ͺ��飬��112����Ҫ�ʲ��ļ���Լ121.71GB����ʷ���ݹ鵵���û�Ҫ����ͣ��GitHub����ֿ���Ϊ˽�С�ģ��ʹ������2��SFTȨ�أ�û��RL��û�и���benchmarkѡ��checkpoint��
+> 2026-12-05 09:12（北京时间），HF主库的527,809条训练文本、449,367张原图及最终权重已完成上传和核验，共112个主要资产文件、约121.71GB。历史数据归档按用户要求暂停；GitHub代码仓库仍为私有。模型使用最终2轮SFT权重，没有RL，没有根据benchmark选择checkpoint。
 
-������ʽ���ʵ��ʹ�õ�15������benchmark���ѵ���������22,964�������¼��16,153��ԭͼ��������ʾ��ԭ���ֲο�����Լ1.02GB���ɶ������أ�����ȡ��ѵ����ͼƬ����ʷѵ�����ݹ鵵�Ա�����ͣ��
+最终正式结果实际使用的15项中文benchmark现已单独发布：22,964条评测记录、16,153张原图、冻结提示和原评分参考，共约1.02GB。可独立下载，无需取得训练集图片；历史训练数据归档仍保持暂停。
 
-## ����λ��
+## 交付位置
 
-| �ֿ� | ���� | ״̬ |
+| 仓库 | 内容 | 状态 |
 |---|---|---|
-| [HF: liataynat/ZhiTu](https://huggingface.co/liataynat/ZhiTu) | ZhiTu����Ȩ�ء�527,809����ѵ������449,367��ԭͼ������15������benchmark��ѵ��ժҪ | ���������ʲ�����������benchmark�ѷ��� |
-| [HF: liataynat/ZhiTu-All](https://huggingface.co/liataynat/ZhiTu-All) | ��ͬZhiTuȨ�������������ݣ����в�����ʷ�鵵 | ���������ʲ���ɣ���ʷ�鵵��ͣ��δ�������� |
-| [GitHub: liataynat/ZhiTu](https://github.com/liataynat/ZhiTu) | �����롢���á�ʹ��˵���������� | ���ϴ���˽�� |
+| [HF: liataynat/ZhiTu](https://huggingface.co/liataynat/ZhiTu) | ZhiTu最终权重、527,809条主训练集、449,367张原图、最终15项中文benchmark及训练摘要 | 公开；主资产完整，中文benchmark已发布 |
+| [HF: liataynat/ZhiTu-All](https://huggingface.co/liataynat/ZhiTu-All) | 相同ZhiTu权重与完整主数据；另有部分历史归档 | 公开；主资产完成，历史归档暂停且未完整交付 |
+| [GitHub: liataynat/ZhiTu](https://github.com/liataynat/ZhiTu) | 本代码、配置、使用说明与评测结果 | 已上传，私有 |
 
-����HF���Ϊ**ģ�����Ͳֿ�**��ʹ��Ŀ¼Ȩ�ؿ���ֱ��`from_pretrained()`������λ��`data/`��������֯��ʹ��HF Dataset Viewer��ʹ������Ĺ�������׼����ZhiTu-All�����汾�߽磬�����ظ�/�ص��汾ƴ�ӳ������Ķ�����������
+两个HF库均为**模型类型仓库**，使根目录权重可以直接`from_pretrained()`。数据位于`data/`；这种组织不使用HF Dataset Viewer，使用下面的工具下载准备。ZhiTu-All保留版本边界，不将重复/重叠版本拼接成虚增的独立样本数。
 
-## ���ٿ�ʼ
+## 快速开始
 
 ```bash
 git clone https://github.com/liataynat/ZhiTu.git
@@ -25,7 +25,7 @@ python -m pip install -e .
 hf auth login
 ```
 
-ֻ������ʱ����������ѵ�����ݣ�
+只做推理时，无需下载训练数据：
 
 ```python
 import torch
@@ -38,7 +38,7 @@ model = Qwen3_5ForConditionalGeneration.from_pretrained(
 ).eval()
 messages = [{"role": "user", "content": [
     {"type": "image", "image": "example.png"},
-    {"type": "text", "text": "�����ͼƬ���ش����⡣"}
+    {"type": "text", "text": "请分析图片并回答问题。"}
 ]}]
 inputs = processor.apply_chat_template(messages, tokenize=True, add_generation_prompt=True,
     enable_thinking=True, return_dict=True, return_tensors="pt").to(model.device)
@@ -48,38 +48,38 @@ with torch.inference_mode():
 print(processor.decode(output[0, inputs["input_ids"].shape[1]:], skip_special_tokens=True))
 ```
 
-������ʹ��ģ�͵�ʾ��������ͬ�����Ĺ̶�benchmark��ʾ�ʣ���ʽ����ʹ���Ѷ����tokenǰ׺������ͼ���Ǻ��к�����ģ��Ư�ơ�
+上例是使用模型的示例，不等同于下文固定benchmark提示词；正式评测使用已冻结的token前缀，避免图像标记后换行和聊天模板漂移。
 
-## ����׼��
+## 数据准备
 
 ```bash
 zhitu-data --repo liataynat/ZhiTu --revision c01a3af1fc382b90aa0f29ced79bce6bc6e49f60 \
   --root /your/data/zhitu --prepare-training /your/data/zhitu-prepared
 ```
 
-`data/zh528k/train.jsonl.gz`����ԭID��`messages`��ͼƬ���á��ο��𰸡�teacher tier����ԴParquet��λ�����ݹ�ϣ���û�������Ϊ���룬assistant����CoT�����մ���Ϊ�ලĿ�ꡣѵ����ȫ��527,809����û�д����ٻ���֤����Լ���15��benchmark������Ĳ�����Դ��
+`data/zh528k/train.jsonl.gz`保存原ID、`messages`、图片引用、参考答案、teacher tier、来源Parquet定位及内容哈希；用户问题作为输入，assistant完整CoT和最终答案作为监督目标。训练集全部527,809条，没有从中再划验证或测试集。15项benchmark是另外的测试资源。
 
-ͼƬ���÷����嵥�����ķ�ʽ�����ṩ`images/shards/*.tar`�����߰�ȫ���������ԭͼ�ֽڣ������ù���Դ�ָ�ģʽ���Ȱ�`docs/data.md`�ָ�ԭͼ�����ܰ�ֻ���ı�������Ŀ¼�󵱳��Ѿ���ѵ����������ģ̬���ݡ�`zhitu-data`����֤ѵ���е�ͼƬʵ�ʴ��ڣ���������ȱͼ�С�
+图片采用发布清单声明的方式：若提供`images/shards/*.tar`，工具安全解包并保留原图字节；若采用公开源恢复模式，先按`docs/data.md`恢复原图。不能把只有文本的下载目录误当成已经可训练的完整多模态数据。`zhitu-data`会验证训练行的图片实际存在，不会跳过缺图行。
 
-## SFTѵ��
+## SFT训练
 
-ѵ����vLLM����ʹ��**��������**����װ˳��Python/CUDA�汾���������嵥��[ѵ������˵��](docs/training_environment.md)��`metadata/training_environment.json`��ԭ���ļ�¼��`requirements-train-observed.lock.txt`��`metadata/training_environment_observed.json`����2026-12-06���������е�148�����汾��LLaMA-FactoryԴ��ָ�ơ�ԭ����û�м�¼LLaMA-Factory��ȷGit�ύ��������ԭ��¼�ͺ����۲죻����ŵ�绷����λ��ͬ��
+训练与vLLM评测使用**独立环境**。安装顺序、Python/CUDA版本及完整包清单见[训练环境说明](docs/training_environment.md)。`metadata/training_environment.json`是原核心记录，`requirements-train-observed.lock.txt`与`metadata/training_environment_observed.json`保存2026-12-06保留环境中的148个包版本及LLaMA-Factory源码指纹。原运行没有记录LLaMA-Factory精确Git提交，已区分原记录和后续观察；不承诺跨环境逐位相同。
 
-| ���� | ��¼ֵ |
+| 配置 | 记录值 |
 |---|---|
-| ��ʼģ�� | Qwen/Qwen3.5-4B-Base���ӹٷ�Base��ʼ�� |
-| ѵ��Ŀ�� | ��������CoT�����մ𰸣�����user prompt������ʧ |
-| ���� / ���� | 527,809�� / 2 epochs |
-| ѧϰ�� / ���� | 1e-5 / cosine��warmup 0.1 |
-| ���г��� | 32,768��Ϊ������������CoT |
-| batch | ÿ��1 �� 8�� �� �ۻ�4 = ȫ��32 |
-| �����벢�� | BF16��DeepSpeed ZeRO-2��FA2��Liger��gradient checkpointing��packing |
-| ѵ����� | �Ӿ�����projector���᣻����ģ�Ͳ���ȫ��SFT |
-| ���״̬ | 2,542��������2 epochsȨ�أ���benchmarkѡȨ�� |
-| �ල���� | ÿepoch 1,038,946,452���ලtoken��������������� |
+| 初始模型 | Qwen/Qwen3.5-4B-Base；从官方Base初始化 |
+| 训练目标 | 完整中文CoT及最终答案；不对user prompt计算损失 |
+| 数据 / 轮数 | 527,809条 / 2 epochs |
+| 学习率 / 调度 | 1e-5 / cosine；warmup 0.1 |
+| 序列长度 | 32,768；为保留完整中文CoT |
+| batch | 每卡1 × 8卡 × 累积4 = 全局32 |
+| 精度与并行 | BF16、DeepSpeed ZeRO-2、FA2、Liger、gradient checkpointing、packing |
+| 训练组件 | 视觉塔与projector冻结；语言模型参数全部SFT |
+| 完成状态 | 2,542步；最终2 epochs权重，无benchmark选权重 |
+| 监督覆盖 | 每epoch 1,038,946,452个监督token，打包后完整保留 |
 
 ```bash
-# ֻѡ�����ѻ���Ȩ�ҿ��еĿ����ű������Զ���ռ��ֹͣ�κη���
+# 只选择你已获授权且空闲的卡；脚本不会自动抢占或停止任何服务。
 CUDA_VISIBLE_DEVICES=0,1,2,3,4,5,6,7 \
 torchrun --standalone --nproc_per_node=8 -m zhitu.train \
   --data-dir /your/data/zhitu-prepared --output-dir /your/runs/ZhiTu \
@@ -87,21 +87,21 @@ torchrun --standalone --nproc_per_node=8 -m zhitu.train \
   --fa-none-guard
 ```
 
-`--fa-none-guard`�������Ѽ�¼��Transformers 5.6.0��ѡattention sink��ֵ���⣻��ֻ�޸ĵ�ǰ�����еĺ�������д������װĿ¼��ʹ�����޸��汾ʱ��Ҫ���ò�����Ĭ�ϴ�Base���¿�ʼ���ָ�ѵ��������ʽ��`--resume /your/checkpoint`��4��ʱ����`--world-size 4 --gradient-accumulation 8`����ȫ��batch32��7���޷�����ͬ�������þ�ȷ�ﵽ32������ֱ��ð��ͬһѵ�����á�
+`--fa-none-guard`仅用于已记录的Transformers 5.6.0可选attention sink空值问题；它只修改当前进程中的函数，不写共享安装目录。使用已修复版本时不要传该参数。默认从Base重新开始，恢复训练必须显式传`--resume /your/checkpoint`。4卡时可用`--world-size 4 --gradient-accumulation 8`保留全局batch32；7卡无法用相同整数配置精确达到32，不能直接冒充同一训练配置。
 
-## 15����Ӣ������
+## 15项中英文评测
 
-���������[����˵��](docs/evaluation.md)�����η������������ʽ�����ʵ��ʹ�õ�15������benchmark����Ŀ��ԭͼ������tokenͷ������ԭ����Э����������ɵ�������Լ1.02GB�������
+完整步骤见[评测说明](docs/evaluation.md)。本次发布的是最后正式结果表实际使用的15项中文benchmark，题目、原图、冻结token头、金标和原评分协议均保留。可单独下载约1.02GB评测包：
 
 ```bash
 zhitu-data --repo liataynat/ZhiTu --revision 4c4e833167ce49be2e6874b9ced8ece307c26696 \
   --benchmarks-only --root /your/data/zhitu-bench
 ```
 
-�������������ļ�SHA256�����ԭͼ��������22,964����ʾ��16,153��ͼ�ĸ��ǡ�������ʹ��ԭӢ�Ĳο������⣻�ⲻ�ѽ��Ž�����ģ�����롣�����`--root`ָ���׼���õ�����Ŀ¼��������ʷ�����**Ӣ��Base��Ӣ��ZhiTu������Base������ZhiTu**���������������ĺ�ѡ�����Ϊ�������飬Ӣ����ʷ����Ա������ο���
+该命令检查所有文件SHA256，解包原图，并核验22,964条提示与16,153张图的覆盖。评分仍使用原英文参考与问题；这不把金标放进待测模型输入。下面的`--root`指向刚准备好的评测目录。四组历史结果是**英文Base、英文ZhiTu、中文Base、中文ZhiTu**；本次新增发布的候选输入仅为中文两组，英文历史结果仍保留作参考。
 
 ```bash
-# �ڶ�����vLLM 0.19.0�������У��������һ�飬���������label/language/model��
+# 在独立的vLLM 0.19.0环境运行；这里仅举一组，其他组更换label/language/model。
 CUDA_VISIBLE_DEVICES=1 VLLM_ENABLE_V1_MULTIPROCESSING=0 \
 zhitu-generate --root /your/data/zhitu-bench --model liataynat/ZhiTu \
   --label zhitu --language zh --output outputs/zhitu.zh.jsonl
@@ -114,17 +114,17 @@ zhitu-report --root /your/data/zhitu-bench --scores outputs/zhitu.zh.scores.json
   --output outputs/zhitu.zh.report.json
 ```
 
-- ��ѡ�������16,384 token��temperature=0��top_p=1��top_k=-1��rep=1.05��seed=42������`<think>\n`������������system��
-- ����ʹ���Ѷ����ԭ����ʾtokenͷ��ԭͼ˳��OSWorld-GΪ**Original������˼����ԭ����ʾ**��������Refined����˵�����顣
-- OSWorld-Gʹ��0�C1000��һ�������ԭ���򼸺��ж�����ʹ��Compass������14��ʹ�ùٷ�CV_PROMPT�Ƚ�**ͶӰ������մ�**������CoT���壻A��ȷ��B/C������Ч���մ𰸼ƴ���
-- Compass����Ԥ��2,048 token��������32,768���������������ֱ�ӱ���������Ĭ�ضϡ���ѡ��16K��������е�2K�����������¡�
-- MMBench V1.1��������׼ȷ�ʣ�ȫ�ֻ�ͨ����Ϊ������ϣ������á�MathVista��MathVerse��Ϊmini�汾��
-- ÿ�������22,964�У�ȫ���Ǻ������15���ֵ����������Ч��������ڷ�ĸ����ֵ��benchmark��Ȩ��
-- �̶�seed��greedy����֤��Ӳ��/���κ�����һ�£���������ڱ�����ʾ������Э�飬��¼����ʷ�������������еı�ֵ֤��
+- 候选输出上限16,384 token，temperature=0、top_p=1、top_k=-1、rep=1.05、seed=42；开放`<think>\n`，不额外添加system。
+- 输入使用已冻结的原生提示token头及原图顺序。OSWorld-G为**Original＋开放思考＋原生提示**，不混入Refined附加说明试验。
+- OSWorld-G使用0–1000归一化坐标的原区域几何判定，不使用Compass。其余14项使用官方CV_PROMPT比较**投影后的最终答案**，忽略CoT语义；A正确，B/C和无有效最终答案计错。
+- Compass生成预算2,048 token，上下文32,768；遇到上下文溢出直接报错，不静默截断。候选的16K限制与裁判的2K限制是两件事。
+- MMBench V1.1主表逐行准确率，全轮换通过率为另列诊断，不混用。MathVista与MathVerse均为mini版本。
+- 每组主结果22,964行；全覆盖后才生成15项均值。触顶和无效输出保留在分母；均值按benchmark等权。
+- 固定seed与greedy不保证换硬件/批次后逐字一致；本发布入口保持提示与评分协议，记录的历史分数不是新运行的保证值。
 
-## �Ѽ�¼���
+## 已记录结果
 
-| Benchmark | Ӣ��Base | Ӣ��ZhiTu����pp�� | ����Base | ����ZhiTu����pp�� |
+| Benchmark | 英文Base | 英文ZhiTu（Δpp） | 中文Base | 中文ZhiTu（Δpp） |
 |---|---:|---:|---:|---:|
 | OSWorld-G Original | 30.14 | 51.06 (+20.92) | 30.14 | 48.76 (+18.62) |
 | CV-Bench-2D | 81.36 | 80.11 (-1.25) | 79.90 | 78.86 (-1.04) |
@@ -141,16 +141,16 @@ zhitu-report --root /your/data/zhitu-bench --scores outputs/zhitu.zh.scores.json
 | VisuLogic | 13.70 | 26.80 (+13.10) | 14.40 | 25.70 (+11.30) |
 | ChartQA | 83.44 | 83.68 (+0.24) | 82.68 | 83.52 (+0.84) |
 | CharXiv reasoning | 61.30 | 63.90 (+2.60) | 57.30 | 64.50 (+7.20) |
-| ��ʵ����6���ֵ | 75.67 | 78.52 (+2.85) | 74.57 | 77.24 (+2.68) |
-| ������9���ֵ | 58.96 | 63.50 (+4.54) | 58.50 | 63.21 (+4.70) |
-| ȫ��15���ֵ | 65.64 | 69.51 (+3.86) | 64.93 | 68.82 (+3.89) |
+| 现实场景6项均值 | 75.67 | 78.52 (+2.85) | 74.57 | 77.24 (+2.68) |
+| 分析型9项均值 | 58.96 | 63.50 (+4.54) | 58.50 | 63.21 (+4.70) |
+| 全部15项均值 | 65.64 | 69.51 (+3.86) | 64.93 | 68.82 (+3.89) |
 
-����15���ֵ64.93��68.82���������3.89���ٷֵ㣬������Լ6.00%����������JSON/CSV��[results](results/)�����������ص��汾�����ܰ�ZhiTu-All���汾������ӵ�����������������
+中文15项均值64.93→68.82，绝对提高3.89个百分点，相对提高约6.00%。完整精度JSON/CSV见[results](results/)。数据中有重叠版本，不能把ZhiTu-All各版本行数相加当作独立数据总量。
 
-## ��Դ���߽��뷢������
+## 来源、边界与发布核验
 
-��������������ͨ��6��CPUЭ���飺`python -m unittest discover -s tests -v`����Щ��鸲�����մ���ȡ��GUI���꼸�Ρ�Compass�о�������·���߽�����������ĸ��������Ŀ���ֲ�����δ��������GPUѵ����ȫ�����⣻���з�����������ɵ���ʷʵ�飬���ܰ�CPU��鵱����GPU����ʵ�顣
+本代码整理后已通过6项CPU协议检查：`python -m unittest discover -s tests -v`。这些检查覆盖最终答案提取、GUI坐标几何、Compass判决解析、路径边界和完整评测分母。整理后的可移植入口尚未重新启动GPU训练或全量评测；表中分数来自已完成的历史实验，不能把CPU检查当作新GPU复现实验。
 
-��Դ�����ɼ�[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)������Ŀ�ṩ���Ļ�������������ѵ����Э��˶Գɹ�������ȥ���������뷽����Դ��ͼƬ��ԭʼ��Ŀ������Դ����ʹ�á�
+来源及许可见[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。本项目提供中文化、数据整理、训练及协议核对成果，不隐去上游数据与方法来源。图片与原始题目按各来源条款使用。
 
-ÿ��HF��Ӧ����`metadata/release_manifest.json`����¼�����������ļ�SHA256��Ȩ��������ͼƬ����ģʽ��ZhiTuȨ��SHA256Ϊ`24e6f022dd4973b59ae80b01e993a23a10fb0b6be1aacafe281983a011c4c020`�����������ı�Ȩ�ء�����״̬�Ը��嵥��ʵ��Զ���ļ�Ϊ׼���ֿⴴ����README�ϴ������ڴ��ļ��Ѿ�ȫ���ϴ���
+每个HF包应包含`metadata/release_manifest.json`，记录数据行数、文件SHA256、权重身份与图片交付模式。ZhiTu权重SHA256为`24e6f022dd4973b59ae80b01e993a23a10fb0b6be1aacafe281983a011c4c020`，重命名不改变权重。发布状态以该清单和实际远端文件为准；仓库创建或README上传不等于大文件已经全部上传。
