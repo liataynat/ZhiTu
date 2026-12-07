@@ -1,6 +1,8 @@
 # ZhiTu-CoT-4B
 
-Chinese multimodal chain-of-thought SFT of Qwen3.5-4B-Base on 527,809 examples. See [the full Chinese README](README.md) for commands, data preparation, exact training settings, benchmark versions, and limitations.
+ZhiTu-CoT-4B is based on Qwen3.5-4B-Base. See [the full Chinese README](README.md) for commands, data preparation, training settings, benchmark versions, and limitations.
+
+The project team built the Chinese image reasoning training set from examples compiled from multiple sources in a published English corpus. The team's pipeline translated the questions, answers, and existing reasoning into Chinese, preserving the original images and sample IDs. It checked translations for formatting and completeness and retried or recovered failed records. The resulting **527,809 examples** were used for supervised fine-tuning of ZhiTu-CoT-4B. [Upstream English corpus from OpenDataArena](https://huggingface.co/datasets/OpenDataArena/MMVistaReason-SFT-528K)
 
 - Model and primary corpus: https://huggingface.co/liataynat/ZhiTu
 - Model plus versioned historical corpora: https://huggingface.co/liataynat/ZhiTu-All
