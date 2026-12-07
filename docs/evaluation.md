@@ -1,6 +1,6 @@
 # 固定评测协议与并发运行
 
-本发布包就是最终结果表实际使用的15项中文benchmark，共22,964条评分行；不包含MMBench v1.0和OSWorld-G Refined旁路试验。相同包已上传到ZhiTu和ZhiTu-All的`benchmarks/mvr15/`，共16,153张原图、约1.02GB。历史训练数据归档是否暂停不影响独立使用本评测包。
+本发布包就是最终结果表实际使用的15项中文benchmark，共22,964条评分行；不包含MMBench v1.0和OSWorld-G Refined旁路试验。两个 HF 仓库均已发布这套评测数据，见[中文评测目录](https://huggingface.co/liataynat/ZhiTu/tree/main/benchmarks/mvr15)，共16,153张原图、约1.02GB。历史训练数据归档是否暂停不影响独立使用本评测包。
 
 ```bash
 zhitu-data --repo liataynat/ZhiTu --revision 4c4e833167ce49be2e6874b9ced8ece307c26696 \

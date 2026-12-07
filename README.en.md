@@ -10,7 +10,7 @@ The public primary HF release completed verification at 09:12 Asia/Shanghai on 2
 
 Training: 2 epochs, LR 1e-5, global batch 32, BF16, ZeRO-2, 32K context, full Chinese reasoning targets; visual tower/projector frozen. No RL and no benchmark checkpoint selection.
 
-The final Chinese 15-benchmark bundle has now been published in both HF repositories under `benchmarks/mvr15/`: 22,964 evaluation rows and 16,153 original images, approximately 1.02 GB. It includes the exact frozen Chinese prompt token heads and original English judge references used for the recorded results. Download it independently with `zhitu-data --benchmarks-only`; see `docs/evaluation.md`. Historical training corpora remain paused.
+Both Hugging Face repositories provide the [final Chinese benchmark bundle](https://huggingface.co/liataynat/ZhiTu/tree/main/benchmarks/mvr15). It covers 15 benchmarks and contains 22,964 evaluation rows and 16,153 original images (approximately 1.02 GB). It includes the exact frozen Chinese prompt token heads and original English judge references used for the recorded results. Download it independently with `zhitu-data --benchmarks-only`; see `docs/evaluation.md`. Historical training corpora remain paused.
 
 Training environment and installation: `docs/training_environment.md`; full observed package inventory and source fingerprint: `metadata/training_environment_observed.json` and `requirements-train-observed.lock.txt`. These observations are dated 2026-12-06, distinguished from the original core training record. The original LLaMA-Factory Git commit was not recorded. The training entry point now pins the recorded initial model revision by default.
 
