@@ -2,13 +2,13 @@
 
 ZhiTu-CoT-4B is based on Qwen3.5-4B-Base. See [the full Chinese README](README.md) for commands, data preparation, training settings, benchmark versions, and limitations.
 
-The project team built the Chinese image reasoning training set from examples compiled from multiple sources in a published English corpus. The team's pipeline translated the questions, answers, and existing reasoning into Chinese, preserving the original images and sample IDs. It checked translations for formatting and completeness and retried or recovered failed records. The resulting **527,809 examples** were used for supervised fine-tuning of ZhiTu-CoT-4B. [Upstream English corpus from OpenDataArena](https://huggingface.co/datasets/OpenDataArena/MMVistaReason-SFT-528K)
+The project team built the Chinese image reasoning training set from examples compiled from multiple sources in a published English corpus. The team's pipeline translated the questions, answers, and existing reasoning into Chinese, preserving the original images and sample IDs. It checked translations for formatting and completeness and retried or recovered failed records. The resulting **527,809 examples** were used for supervised fine-tuning of ZhiTu-CoT-4B.
 
 - Model and primary corpus: https://huggingface.co/liataynat/ZhiTu
 - Model plus versioned historical corpora: https://huggingface.co/liataynat/ZhiTu-All
 - Code: https://github.com/liataynat/ZhiTu
 
-The public primary HF release completed verification at 09:12 Asia/Shanghai on 2026-12-05: 527,809 training rows, 449,367 original images and final model weights, covering 112 primary asset files (121.71 GB). Both HF repositories contain the complete primary assets and the final Chinese benchmark bundle described below. Historical training corpora in ZhiTu-All remain incomplete and paused at the user's request. The GitHub code repository remains private. The HF repositories are model repositories with data under `data/`. Source attribution is retained in THIRD_PARTY_NOTICES.md. Dataset versions overlap and must not be summed as independent examples.
+The public primary HF release completed verification at 09:12 Asia/Shanghai on 2026-12-05: 527,809 training rows, 449,367 original images and final model weights, covering 112 primary asset files (121.71 GB). Both HF repositories contain the complete primary assets and the final Chinese benchmark bundle described below. Historical training corpora in ZhiTu-All remain incomplete and paused at the user's request. The GitHub code repository remains private. The HF repositories are model repositories with data under `data/`. See [data sources and licenses](THIRD_PARTY_NOTICES.md) for attribution. Dataset versions overlap and must not be summed as independent examples.
 
 Training: 2 epochs, LR 1e-5, global batch 32, BF16, ZeRO-2, 32K context, full Chinese reasoning targets; visual tower/projector frozen. No RL and no benchmark checkpoint selection.
 

@@ -2,7 +2,7 @@
 
 **ZhiTu-CoT-4B** 基于 Qwen3.5-4B-Base。这个仓库提供与已交付模型对应的训练配置、可移植评测代码和完整 15 项结果。
 
-项目团队以公开英文语料中汇集的多来源图文推理样本为基础，使用自建流水线将问题、答案和已有推理过程译为中文。流水线保留原图与样本 ID，对译文进行格式和完整性检查，并对异常样本进行重试或恢复，最终构建了包含 **527,809 条样本**的中文图文 CoT 训练集，用于 ZhiTu-CoT-4B 的监督微调。 [上游英文语料 · OpenDataArena](https://huggingface.co/datasets/OpenDataArena/MMVistaReason-SFT-528K)
+项目团队使用自建流水线处理公开数据集收录的多来源图文推理样本，将其中的英文问题、答案和已有推理过程译为中文。流水线保留原图与样本 ID，对译文进行格式和完整性检查，并对异常样本进行重试或恢复，最终构建了包含 **527,809 条样本**的中文图文 CoT 训练集，用于 ZhiTu-CoT-4B 的监督微调。
 
 > 2026-12-05 09:12（北京时间），HF主库的527,809条训练文本、449,367张原图及最终权重已完成上传和核验，共112个主要资产文件、约121.71GB。历史数据归档按用户要求暂停；GitHub代码仓库仍为私有。模型使用最终2轮SFT权重，没有RL，没有根据benchmark选择checkpoint。
 
@@ -153,6 +153,6 @@ zhitu-report --root /your/data/zhitu-bench --scores outputs/zhitu.zh.scores.json
 
 本代码整理后已通过6项CPU协议检查：`python -m unittest discover -s tests -v`。这些检查覆盖最终答案提取、GUI坐标几何、Compass判决解析、路径边界和完整评测分母。整理后的可移植入口尚未重新启动GPU训练或全量评测；表中分数来自已完成的历史实验，不能把CPU检查当作新GPU复现实验。
 
-来源及许可见[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。本项目提供中文化、数据整理、训练及协议核对成果，不隐去上游数据与方法来源。图片与原始题目按各来源条款使用。
+详见[数据来源与许可](THIRD_PARTY_NOTICES.md)。本项目提供中文化、数据整理、训练及协议核对成果，不隐去上游数据与方法来源。图片与原始题目按各来源条款使用。
 
 每个HF包应包含`metadata/release_manifest.json`，记录数据行数、文件SHA256、权重身份与图片交付模式。ZhiTu权重SHA256为`24e6f022dd4973b59ae80b01e993a23a10fb0b6be1aacafe281983a011c4c020`，重命名不改变权重。发布状态以该清单和实际远端文件为准；仓库创建或README上传不等于大文件已经全部上传。
